@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+.vercel/
+*.png
+auditoria-vet-vale-2026-04-16.md
+mensagem-cliente-2026-04-16.md
+mensagem-whatsapp-2026-04-16.md
+design-document-assessoria-sigma.rtf
+apps-script.js
+google-ads-script.js
+INSTALACAO.md
+dashboard.html
+relatorio-vetvale.pdf

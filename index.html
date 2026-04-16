@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vet Vale — Relatório de Otimizações Google Ads — 16/abr/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vet-green-dark: #0f3d2e;
+    --vet-green: #1a5c43;
+    --vet-green-mid: #2a7a5a;
+    --vet-green-soft: #3d9673;
+    --vet-green-tint: #eaf5f0;
+    --vet-cream: #f6f1e7;
+    --vet-cream-dark: #ede5d3;
+    --vet-ink: #1a1a1a;
+    --vet-ink-soft: #3a3a3a;
+    --vet-muted: #6b6b6b;
+    --vet-line: #e0d9c8;
+    --vet-coral: #e07b5f;
+    --vet-amber: #d4a843;
+    --vet-red: #b3392a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--vet-cream);
+    color: var(--vet-ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, var(--vet-green-dark) 0%, var(--vet-green) 100%);
+    color: var(--vet-cream);
+    padding: 64px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(246,241,231,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '🐾';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    font-size: 180px;
+    opacity: 0.06;
+    transform: rotate(-15deg);
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
+  .brand {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .brand span { color: var(--vet-green-soft); }
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 40px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero .lead {
+    font-size: 17px;
+    opacity: 0.92;
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(246,241,231,0.15);
+  }
+  .meta-item {
+    font-size: 13px;
+  }
+  .meta-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .meta-val { font-weight: 600; }
+
+  /* SECTIONS */
+  main { padding: 64px 0 80px; }
+  section { margin-bottom: 64px; }
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--vet-green-mid);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--vet-green-dark);
+    margin-bottom: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+  section .intro {
+    font-size: 16px;
+    color: var(--vet-ink-soft);
+    margin-bottom: 28px;
+    max-width: 680px;
+  }
+
+  /* AJUSTES (cards numerados) */
+  .ajustes { display: grid; gap: 16px; }
+  .ajuste {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .ajuste:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(15,61,46,0.08);
+    border-color: var(--vet-green-soft);
+  }
+  .num {
+    width: 44px;
+    height: 44px;
+    background: var(--vet-green-dark);
+    color: var(--vet-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .ajuste-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--vet-green-dark);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .ajuste-body p {
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    line-height: 1.7;
+  }
+  .ajuste-body p + p { margin-top: 10px; }
+  .highlight { background: linear-gradient(transparent 60%, #ffe58a 60%); font-weight: 600; padding: 0 2px; }
+  em { font-style: italic; color: var(--vet-green-mid); }
+  strong { font-weight: 700; color: var(--vet-ink); }
+
+  /* BLOCO ORCAMENTO */
+  .budget-box {
+    background: var(--vet-green-tint);
+    border-left: 5px solid var(--vet-green);
+    border-radius: 12px;
+    padding: 32px;
+    margin-top: 8px;
+  }
+  .budget-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .budget-cell {
+    text-align: center;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--vet-line);
+  }
+  .budget-cell.before {
+    opacity: 0.7;
+  }
+  .budget-cell.after {
+    border: 2px solid var(--vet-green);
+  }
+  .budget-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vet-muted);
+    margin-bottom: 8px;
+  }
+  .budget-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--vet-green-dark);
+    margin-bottom: 4px;
+  }
+  .budget-sub { font-size: 12px; color: var(--vet-muted); }
+  .budget-strike { text-decoration: line-through; opacity: 0.5; }
+  .budget-detail { font-size: 14px; color: var(--vet-ink-soft); margin-top: 16px; }
+  .budget-detail li { margin-left: 20px; margin-bottom: 4px; }
+
+  /* CHECKLIST */
+  .checklist {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--vet-line);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--vet-amber);
+    color: var(--vet-ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .check-body { flex: 1; font-size: 15px; color: var(--vet-ink-soft); }
+  .check-body strong { color: var(--vet-ink); }
+
+  /* CALLOUT ALERTA (aviso honesto) */
+  .callout-alert {
+    background: #fff;
+    border: 2px solid var(--vet-amber);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+  }
+  .callout-alert::before {
+    content: '⚠';
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    background: var(--vet-amber);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .callout-alert h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--vet-ink);
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+  .callout-alert p {
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    margin-bottom: 14px;
+  }
+  .metric-pill {
+    display: inline-block;
+    background: var(--vet-green-tint);
+    padding: 2px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+    color: var(--vet-green-dark);
+    font-size: 14px;
+  }
+  .callout-alert ul { list-style: none; padding: 12px 0; }
+  .callout-alert li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+  }
+  .callout-alert li::before {
+    content: '•';
+    position: absolute;
+    left: 8px;
+    color: var(--vet-amber);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* TIMELINE EXPECTATIVA */
+  .timeline {
+    background: var(--vet-cream-dark);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .timeline h3 {
+    font-size: 16px;
+    color: var(--vet-green-dark);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .tl-item {
+    padding: 14px 0 14px 32px;
+    position: relative;
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    border-left: 2px solid var(--vet-green);
+    margin-left: 8px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    background: var(--vet-green);
+    border-radius: 50%;
+    border: 3px solid var(--vet-cream-dark);
+  }
+
+  /* NEXT STEPS (próximos passos maiores) */
+  .next-steps { display: grid; gap: 20px; }
+  .next-card {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 28px;
+    border-top: 4px solid var(--vet-green-soft);
+  }
+  .next-card.high { border-top-color: var(--vet-coral); }
+  .next-card.medium { border-top-color: var(--vet-amber); }
+  .priority-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .priority-tag.high { background: rgba(224,123,95,0.15); color: var(--vet-coral); }
+  .priority-tag.medium { background: rgba(212,168,67,0.2); color: #8a6a1a; }
+  .priority-tag.low { background: rgba(61,150,115,0.15); color: var(--vet-green-mid); }
+  .next-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vet-green-dark);
+    margin-bottom: 10px;
+  }
+  .next-card p { color: var(--vet-ink-soft); font-size: 15px; }
+  .next-card ul { margin-top: 12px; padding-left: 20px; }
+  .next-card li { margin-bottom: 6px; color: var(--vet-ink-soft); font-size: 14px; }
+
+  /* RECUSADOS */
+  .recused {
+    background: #fdf8f7;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .recused-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .recused-item {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 14px;
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    border-bottom: 1px dashed var(--vet-line);
+  }
+  .recused-item:last-child { border: none; }
+  .recused-icon {
+    color: var(--vet-red);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .recused-item strong { color: var(--vet-ink); }
+
+  /* FOOTER */
+  footer {
+    background: var(--vet-green-dark);
+    color: var(--vet-cream);
+    padding: 48px 24px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  footer .brand-foot {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  footer p { font-size: 14px; opacity: 0.8; margin-bottom: 4px; }
+  footer .next-report {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--vet-green-mid);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 56px; }
+    .ajuste { padding: 20px; grid-template-columns: 40px 1fr; gap: 14px; }
+    .num { width: 36px; height: 36px; font-size: 14px; }
+    main { padding: 40px 0 48px; }
+    section { margin-bottom: 44px; }
+    .budget-box, .checklist, .callout-alert, .timeline, .next-card, .recused { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">Vet<span>Vale</span></div>
+    <div class="brand-sub">Clínica Veterinária · Itapema/SC</div>
+    <h1>Relatório de Otimizações<br>Google Ads</h1>
+    <p class="lead">Hoje foram 15 ajustes estruturais executados um por um na conta. Abaixo, tudo o que mudou, por quê, e o que você precisa fazer na sequência — com transparência total sobre números, orçamento e expectativa.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Data</span>
+        <span class="meta-val">16 de abril de 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Conta ativa desde</span>
+        <span class="meta-val">03 de março · 45 dias</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Gestor</span>
+        <span class="meta-val">Pablo · Assessoria Sigma</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Próximo relatório</span>
+        <span class="meta-val">23 de abril</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: AJUSTES -->
+  <section>
+    <div class="section-label">O que foi feito hoje</div>
+    <h2>15 ajustes estruturais na conta</h2>
+    <p class="intro">Cada ajuste resolve um problema específico e foi pensado para caber no orçamento combinado. Todos executados ao vivo, um por um.</p>
+
+    <div class="ajustes">
+
+      <div class="ajuste">
+        <div class="num">1</div>
+        <div class="ajuste-body">
+          <h3>Resolvi um erro que escondia os anúncios</h3>
+          <p>Havia uma palavra bloqueada chamada <em>"itapema"</em>. Ou seja: toda vez que alguém buscava <em>"veterinário itapema"</em>, <em>"hospital veterinário itapema"</em> ou <em>"plantão veterinário itapema"</em>, o Google simplesmente <strong>não mostrava</strong> o anúncio da Vet Vale. Era um autogol. Removi. Essas buscas — as mais qualificadas que existem — voltam a aparecer.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">2</div>
+        <div class="ajuste-body">
+          <h3>Limpei as métricas que o Google usa para aprender</h3>
+          <p>A conta tinha 6 ações de conversão, sendo 3 inativas há mais de 30 dias (números de telefone antigos). Com sinal sujo, o Google otimiza para a coisa errada. Removi. Ficaram ativas apenas: <strong>cliques de WhatsApp, cliques de chamada e ligações dos anúncios</strong>.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">3</div>
+        <div class="ajuste-body">
+          <h3>Reorganizei a campanha de Marca</h3>
+          <p>Quem busca "vet vale" já conhece a clínica — esse clique tem que ser barato. Mas a Vet Vale estava pagando <span class="highlight">R$ 7,13 por clique</span> na própria marca. Caro demais. Reorganizei para correspondência exata e de frase. <strong>Expectativa:</strong> CPC cair para algo entre <strong>R$ 2 e R$ 4</strong> quando o Google aprovar (em análise).</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">4</div>
+        <div class="ajuste-body">
+          <h3>Expandi a lista de palavras bloqueadas</h3>
+          <p>Saiu de <strong>34 para 55 palavras</strong>. Bloqueei termos como: <em>gratuito, grátis, doação, ong, curso, faculdade, emprego, estágio, pdf, youtube, como fazer, sintoma, castração popular, castramóvel, prefeitura</em>. Evita que o dinheiro vá para quem busca informação grátis, curso ou castração pública.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">5</div>
+        <div class="ajuste-body">
+          <h3>Separei "quem busca a marca" de "quem busca serviço"</h3>
+          <p>Adicionei 8 bloqueios na campanha de Leads. Agora quem digita "vet vale" cai na campanha de Marca (barata) e não compete com a de Leads (mais cara). Arrumação técnica que <strong>economiza todo mês</strong>.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">6</div>
+        <div class="ajuste-body">
+          <h3>Corrigi um alerta de medição</h3>
+          <p>Havia um aviso <em>"Requer atenção"</em> em duas ações de conversão — problema técnico de configuração. Já resolvi. O status volta para "OK" nas próximas horas.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">7</div>
+        <div class="ajuste-body">
+          <h3>Consolidei os grupos de anúncios</h3>
+          <p>A campanha de Leads tinha 2 grupos divididos. Pausei o mais fraco e concentrei tudo no grupo principal (que já tinha <strong>49 conversões no período, a R$ 22,28 cada</strong>). Quanto mais sinal concentrado em um lugar, mais rápido o Google aprende.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">8</div>
+        <div class="ajuste-body">
+          <h3>Deixei os anúncios mais completos</h3>
+          <p>Adicionei 6 frases de destaque: <em>"Atendimento Humanizado", "Agende pelo WhatsApp", "Itapema e Região", "Equipe Especializada", "Consulta Completa", "Clínica Veterinária"</em>.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">9</div>
+        <div class="ajuste-body">
+          <h3>Coloquei a lista de serviços visível</h3>
+          <p><strong>Consulta, Castração, Vacinação, Exames, Cirurgias</strong> aparecem direto no anúncio — o usuário já vê o que a clínica oferece antes de clicar.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">10</div>
+        <div class="ajuste-body">
+          <h3>Ativei botão de ligação no celular</h3>
+          <p>A pessoa toca no anúncio e já liga para a clínica direto. Número: <strong>+55 47 99991-3797</strong>.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">11</div>
+        <div class="ajuste-body">
+          <h3>Turbinei o anúncio principal</h3>
+          <p>Saiu de <strong>4 para 15 variações de título</strong>. Isso tira o anúncio da nota "Ruim" para "Médio" — e o Google passa a exibi-lo mais vezes nas buscas relevantes.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">12</div>
+        <div class="ajuste-body">
+          <h3>Criei um grupo novo só para Castração</h3>
+          <p>11 palavras específicas (<em>castração itapema, castração cachorro itapema, castrar gato itapema, preço castração</em>…). Isolar essa intenção tende a <strong>melhorar a conversão em 15 a 20%</strong> nesse nicho.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">13</div>
+        <div class="ajuste-body">
+          <h3>Conectei a ficha do Google Meu Negócio</h3>
+          <p>Agora os anúncios no celular mostram <strong>endereço, mapa, avaliações e botão "Como chegar"</strong>. Aumenta CTR em buscas locais entre <strong>10% e 30%</strong>.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">14</div>
+        <div class="ajuste-body">
+          <h3>Apliquei as recomendações válidas do Google</h3>
+          <p>Aprovei 3 sugestões do sistema: remover palavras redundantes, adicionar <em>"veterinária 24 horas perto de mim"</em>, e ativar imagens dinâmicas (puxam do site para compor o anúncio). Dispensei outras 6 recomendações de propósito — explico no bloco de "decisões recusadas" ao final.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">15</div>
+        <div class="ajuste-body">
+          <h3>Ajustei o orçamento para caber em R$ 1.000/mês</h3>
+          <p>A conta estava rodando 35% acima do teto combinado. Redistribuí para entrar dentro do limite. Detalhes completos no bloco abaixo.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: ORÇAMENTO -->
+  <section>
+    <div class="section-label">Transparência total</div>
+    <h2>Ajuste de orçamento — dentro do teto combinado</h2>
+    <p class="intro">O que combinamos: <strong>R$ 1.000/mês</strong>. Como a conta estava antes e como está agora:</p>
+
+    <div class="budget-box">
+      <div class="budget-row">
+        <div class="budget-cell before">
+          <div class="budget-label">Antes</div>
+          <div class="budget-value budget-strike">R$ 1.350</div>
+          <div class="budget-sub">por mês · 35% acima do teto</div>
+        </div>
+        <div class="budget-cell after">
+          <div class="budget-label">Agora</div>
+          <div class="budget-value">R$ 960</div>
+          <div class="budget-sub">por mês · dentro do teto</div>
+        </div>
+        <div class="budget-cell">
+          <div class="budget-label">Folga</div>
+          <div class="budget-value">R$ 40</div>
+          <div class="budget-sub">margem de segurança</div>
+        </div>
+      </div>
+
+      <div class="budget-detail">
+        <strong>Distribuição diária:</strong>
+        <ul style="list-style: none; padding: 0; margin-top: 10px;">
+          <li>• Campanha <strong>Leads</strong> (quem busca veterinário): <strong>R$ 27/dia</strong> <span style="opacity: 0.6;">(antes R$ 33)</span></li>
+          <li>• Campanha <strong>Marca</strong> (quem busca "vet vale"): <strong>R$ 5/dia</strong> <span style="opacity: 0.6;">(antes R$ 12)</span></li>
+          <li>• Total: <strong>R$ 32/dia</strong></li>
+        </ul>
+        <p style="margin-top: 16px; font-style: italic; font-size: 14px;"><strong>Aviso honesto:</strong> nos primeiros dias a campanha Leads pode aparecer como "limitada pelo orçamento" com mais frequência. É esperado. Se em 3-4 semanas a performance estiver boa e o teto estiver travando resultado, conversamos sobre subir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CHECKLIST -->
+  <section>
+    <div class="section-label">Suas ações agora</div>
+    <h2>O que preciso que você faça</h2>
+    <p class="intro">Cinco pontos objetivos para as próximas 48h:</p>
+
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-num">1</div>
+        <div class="check-body">
+          <strong>Verificar o email aagenciasigma@gmail.com</strong> — o Google enviou (ou vai enviar em breve) um link de verificação. Basta clicar. Sem isso, alguns anúncios novos ficam travados "em análise" indefinidamente.
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">2</div>
+        <div class="check-body">
+          <strong>Adicionar fundo na conta</strong> — aviso de saldo baixo ativo. Se zerar, as campanhas pausam automaticamente. Sugestão: <strong>colocar pelo menos R$ 1.500</strong> (cobre ~45 dias com folga). Caminho: <em>Faturamento → Resumo → Adicionar fundos</em>.
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">3</div>
+        <div class="check-body">
+          <strong>Me confirmar se podemos iniciar o processo do LSA</strong> (Local Services Ads) — é a oportunidade de maior impacto em médio prazo. Explico no bloco de próximos passos.
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">4</div>
+        <div class="check-body">
+          <strong>Me passar toda semana quantos WhatsApps viraram cliente real</strong> — essencial para calibrar as campanhas pelo cliente de verdade, não pelo clique solto. Explico no aviso honesto sobre métricas.
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-num">5</div>
+        <div class="check-body">
+          <strong>Pensar em logo e links adicionais para o anúncio</strong> — preciso de uma logo quadrada (1:1) em PNG com fundo limpo e 4 a 6 links do site para destacar (Serviços, Sobre, Localização, Contato, etc.).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: EXPECTATIVA -->
+  <section>
+    <div class="section-label">Próximas 2-4 semanas</div>
+    <h2>O que esperar agora</h2>
+
+    <div class="timeline">
+      <h3>Linha do tempo projetada</h3>
+      <div class="tl-item"><strong>CPC deve cair</strong>, principalmente na Marca, quando as palavras em análise forem aprovadas.</div>
+      <div class="tl-item"><strong>CTR deve subir</strong> — frases de destaque, serviços, botão ligar, Google Meu Negócio conectado.</div>
+      <div class="tl-item"><strong>Conversões podem oscilar (ou cair levemente) nos primeiros 7 a 14 dias</strong>. Isso é normal. Sempre que se mexe na estrutura, o Google entra em "reaprendizado" e precisa re-entender o público ideal. Depois estabiliza no mesmo patamar ou melhor.</div>
+      <div class="tl-item"><strong>Primeiras conversões do grupo Castração:</strong> 5 a 10 dias.</div>
+      <div class="tl-item"><strong>Orçamento respeitado:</strong> R$ 1.000/mês.</div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: AVISO HONESTO -->
+  <section>
+    <div class="section-label">Transparência técnica</div>
+    <h2>Aviso honesto sobre as métricas</h2>
+
+    <div class="callout-alert">
+      <h3>67 conversões não significa 67 clientes novos</h3>
+      <p>O Google Ads, hoje, diz que a Vet Vale teve <span class="metric-pill">67 conversões em 45 dias, a R$ 21,69 cada</span>. Soa excelente. Mas preciso ser claro.</p>
+      <p>O que está sendo contado é:</p>
+      <ul>
+        <li>Cada vez que alguém <strong>clica no botão de WhatsApp</strong> = 1 conversão</li>
+        <li>Cada vez que alguém <strong>clica para ligar</strong> = 1 conversão</li>
+      </ul>
+      <p>O Google <strong>não sabe</strong> se depois do clique a pessoa mandou mensagem de fato, agendou consulta, virou cliente — ou só clicou por curiosidade e foi embora.</p>
+      <p>Por isso a taxa de conversão de <strong>32,84%</strong> que aparece no relatório está <em>muito provavelmente inflada</em>. Das 67 conversões, <strong>62 são cliques no botão de WhatsApp</strong> — não conversa efetiva. A realidade só aparece quando cruzarmos com os dados do WhatsApp Business e do atendimento da clínica.</p>
+      <p><strong>Proposta prática:</strong> uma vez por semana, você (ou alguém da recepção) me passa quantos WhatsApps efetivos chegaram e quantos viraram agendamento. Com isso eu calibro as campanhas pelo <strong>cliente real</strong>, não pelo clique solto. É o próximo salto de qualidade da conta.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PRÓXIMOS PASSOS -->
+  <section>
+    <div class="section-label">Médio prazo</div>
+    <h2>Próximos passos maiores</h2>
+
+    <div class="next-steps">
+
+      <div class="next-card high">
+        <span class="priority-tag high">Prioridade alta</span>
+        <h3>LSA — Local Services Ads</h3>
+        <p>É o formato que aparece <strong>acima de tudo</strong> no topo da busca local (o bloquinho com foto, avaliação e botão "Ligar"). Para clínica veterinária costuma ser o canal mais lucrativo porque:</p>
+        <ul>
+          <li>Cobra <strong>por lead recebido</strong>, não por clique</li>
+          <li>Aparece com selo "Pelo Google garantido"</li>
+          <li>Empurra os concorrentes e anúncios normais para baixo</li>
+        </ul>
+        <p style="margin-top: 12px;">Exige documentos: <strong>CRMV do veterinário responsável</strong>, <strong>seguro de responsabilidade profissional</strong> e verificação do Google — processo de <strong>3 a 6 semanas</strong>. Vale começar agora mesmo que só rode daqui a 1-2 meses.</p>
+      </div>
+
+      <div class="next-card medium">
+        <span class="priority-tag medium">Prioridade média</span>
+        <h3>Logo e links adicionais no anúncio</h3>
+        <p>Ainda não subi logo nem sitelinks. Se me enviar:</p>
+        <ul>
+          <li><strong>Logo quadrada (1:1), PNG com fundo limpo</strong></li>
+          <li><strong>4 a 6 links do site</strong> que queira destacar (Serviços, Sobre, Localização, Contato, etc.)</li>
+        </ul>
+        <p style="margin-top: 12px;">…eu subo na próxima rodada. Deixa o anúncio mais profissional e ocupa mais espaço na tela — o que pressiona o concorrente para baixo.</p>
+      </div>
+
+      <div class="next-card">
+        <span class="priority-tag low">Médio prazo</span>
+        <h3>Integração com CRM</h3>
+        <p>Quando a clínica tiver um CRM rodando (Kommo, que estamos tratando no outro projeto), conseguimos <strong>enviar de volta para o Google quais leads viraram cliente de verdade</strong>. Aí o algoritmo para de caçar clique e começa a caçar cliente. É o salto mais importante a médio prazo — mas só depois do CRM pronto.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 7: RECUSADOS -->
+  <section>
+    <div class="section-label">Critério editorial</div>
+    <h2>Decisões que recusei conscientemente</h2>
+    <p class="intro">Por transparência, registro o que o Google fica sugerindo e que <strong>dispensei de propósito</strong>. Cada "não" desses foi pensado para o caso específico da Vet Vale — é proteger o orçamento, não preguiça.</p>
+
+    <div class="recused">
+      <div class="recused-grid">
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>IA Max / Correspondência Ampla automática</strong> — conta tem menos de 60 conversões por mês. Sem volume, o algoritmo aprende errado.</div>
+        </div>
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>Criar campanha Performance Max</strong> — conta nova demais. PMax queima orçamento antes de aprender.</div>
+        </div>
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>Ativar Rede de Display</strong> — em clínica veterinária local, Display vira lixo (cliques de gente que nem procurou veterinário).</div>
+        </div>
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>Customer Match</strong> — exige lista de clientes organizada, que o CRM ainda não tem.</div>
+        </div>
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>Subir orçamento</strong> — estamos justamente enquadrando em R$ 1.000/mês.</div>
+        </div>
+        <div class="recused-item">
+          <span class="recused-icon">✕</span>
+          <div><strong>Parceiros de pesquisa</strong> — qualidade inferior ao Google.com, não vale pra vet local.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: ENCERRAMENTO -->
+  <section>
+    <div class="section-label">Fechamento</div>
+    <h2>Resumo final</h2>
+    <p class="intro" style="max-width: 720px;">A conta saiu de um estado com conflitos internos e gasto acima do teto, e entrou em um estado <strong>limpo, dentro do orçamento e com sinais corretos</strong> para o Google trabalhar bem. Os próximos 30 dias são de observação e ajuste fino.</p>
+
+    <div class="checklist" style="background: var(--vet-green-tint); border: 2px solid var(--vet-green);">
+      <p style="font-weight: 600; color: var(--vet-green-dark); margin-bottom: 16px; font-size: 16px;">Me retorna, por favor, sobre:</p>
+      <div class="check-item">
+        <div class="check-num" style="background: var(--vet-green);">1</div>
+        <div class="check-body">O email do Google (verificação)</div>
+      </div>
+      <div class="check-item">
+        <div class="check-num" style="background: var(--vet-green);">2</div>
+        <div class="check-body">A adição de fundo na conta</div>
+      </div>
+      <div class="check-item">
+        <div class="check-num" style="background: var(--vet-green);">3</div>
+        <div class="check-body">Se podemos iniciar o processo do LSA</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand-foot">VetVale · Relatório Semanal</div>
+  <p>Assessoria Sigma · gestão de Google Ads</p>
+  <p>Próximo relatório consolidado em <strong>7 dias</strong>, com os primeiros sinais da nova estrutura</p>
+  <div class="next-report">Até 23/abr · Pablo</div>
+</footer>
+
+</body>
+</html>
