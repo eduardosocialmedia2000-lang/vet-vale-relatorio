@@ -23,6 +23,7 @@
     --vet-coral: #e07b5f;
     --vet-amber: #d4a843;
     --vet-red: #b3392a;
+    --vet-gold: #c9a227;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -33,7 +34,7 @@
     line-height: 1.7;
     font-size: 16px;
   }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
   /* HEADER */
   .hero {
@@ -59,7 +60,7 @@
     opacity: 0.06;
     transform: rotate(-15deg);
   }
-  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
+  .hero-inner { max-width: 880px; margin: 0 auto; position: relative; z-index: 2; }
   .brand {
     display: inline-block;
     font-family: 'Playfair Display', serif;
@@ -87,7 +88,7 @@
   .hero .lead {
     font-size: 17px;
     opacity: 0.92;
-    max-width: 640px;
+    max-width: 660px;
     margin-bottom: 28px;
   }
   .meta-grid {
@@ -133,29 +134,37 @@
     font-size: 16px;
     color: var(--vet-ink-soft);
     margin-bottom: 28px;
-    max-width: 680px;
+    max-width: 700px;
   }
 
-  /* RESUMO RÁPIDO */
-  .resumo-rapido {
+  /* BIG NUMBER HEADLINE */
+  .big-headline {
     background: #fff;
     border: 2px solid var(--vet-green-soft);
     border-radius: 16px;
-    padding: 32px;
+    padding: 40px;
+    text-align: center;
     margin-bottom: 36px;
   }
-  .resumo-rapido h3 {
+  .big-headline .big-num {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: clamp(48px, 8vw, 84px);
+    font-weight: 900;
     color: var(--vet-green-dark);
-    margin-bottom: 16px;
+    line-height: 1;
+    margin-bottom: 12px;
   }
-  .resumo-rapido p {
-    font-size: 16px;
+  .big-headline .big-num .x {
+    color: var(--vet-gold);
+    font-size: 0.7em;
+  }
+  .big-headline .big-sub {
+    font-size: 18px;
     color: var(--vet-ink-soft);
-    line-height: 1.7;
+    max-width: 540px;
+    margin: 0 auto;
   }
-  .resumo-rapido p + p { margin-top: 12px; }
+  .big-headline .big-sub strong { color: var(--vet-green-dark); }
 
   /* KPI GRID */
   .kpi-grid {
@@ -170,10 +179,7 @@
     padding: 24px;
     text-align: center;
   }
-  .kpi-icon {
-    font-size: 28px;
-    margin-bottom: 8px;
-  }
+  .kpi-icon { font-size: 28px; margin-bottom: 8px; }
   .kpi-label {
     font-size: 13px;
     color: var(--vet-muted);
@@ -190,7 +196,7 @@
   }
   .kpi-sub { font-size: 12px; color: var(--vet-muted); }
 
-  /* CONTATOS - BLOCO WHATSAPP/TELEFONE */
+  /* CONTATOS */
   .contatos {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -203,18 +209,13 @@
     border-radius: 16px;
     padding: 32px;
     text-align: center;
-    position: relative;
-    overflow: hidden;
   }
   .contato-card.wa { border-top: 5px solid #25D366; }
   .contato-card.tel { border-top: 5px solid var(--vet-green-mid); }
-  .contato-icon {
-    font-size: 42px;
-    margin-bottom: 12px;
-  }
+  .contato-icon { font-size: 42px; margin-bottom: 12px; }
   .contato-num {
     font-family: 'Playfair Display', serif;
-    font-size: 52px;
+    font-size: 64px;
     font-weight: 800;
     color: var(--vet-green-dark);
     line-height: 1;
@@ -237,20 +238,18 @@
     color: var(--vet-ink);
     margin-bottom: 6px;
   }
-  .contato-desc {
-    font-size: 13px;
-    color: var(--vet-muted);
-  }
+  .contato-desc { font-size: 13px; color: var(--vet-muted); }
 
-  /* COMPARATIVO MENSAL */
+  /* TABELA COMPARATIVO */
   .compar-table {
     background: #fff;
     border: 1px solid var(--vet-line);
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(15,61,46,0.04);
+    overflow-x: auto;
   }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 540px; }
   thead { background: var(--vet-green-dark); color: var(--vet-cream); }
   th {
     text-align: left;
@@ -262,21 +261,67 @@
   }
   th.r, td.r { text-align: right; font-variant-numeric: tabular-nums; }
   td {
-    padding: 16px;
+    padding: 14px 16px;
     border-bottom: 1px solid var(--vet-line);
     color: var(--vet-ink-soft);
   }
   tbody tr:nth-child(even) { background: var(--vet-cream); }
-  tbody tr:last-child td { border-bottom: none; font-weight: 700; }
+  tbody tr:last-child td { border-bottom: none; }
   td strong { color: var(--vet-ink); }
-  .arrow-up { color: var(--vet-green-mid); font-weight: 700; }
-  .arrow-down { color: var(--vet-red); font-weight: 700; }
-  .arrow-flat { color: var(--vet-muted); font-weight: 700; }
+  .good { color: var(--vet-green-mid); font-weight: 700; }
+  .winner { background: rgba(61,150,115,0.12) !important; }
 
-  /* TABELA KEYWORDS */
-  .kw-table th { background: var(--vet-green-tint); color: var(--vet-green-dark); }
-  .kw-table tbody tr:nth-child(even) { background: var(--vet-cream); }
-  .kw-table tbody tr:last-child td { font-weight: 400; border-bottom: none; }
+  /* WHATS/TEL POR MES TABLE */
+  .wa-tel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .mes-card {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .mes-card.maio { border: 2px solid var(--vet-gold); }
+  .mes-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vet-green-dark);
+    margin-bottom: 4px;
+  }
+  .mes-sub {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--vet-muted);
+    margin-bottom: 16px;
+  }
+  .mes-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--vet-line);
+    font-size: 14px;
+  }
+  .mes-linha:last-child { border-bottom: none; }
+  .mes-linha .esq { color: var(--vet-ink-soft); }
+  .mes-linha .dir {
+    font-weight: 700;
+    color: var(--vet-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .mes-total {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 2px solid var(--vet-green-dark);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    color: var(--vet-green-dark);
+  }
 
   /* AJUSTES */
   .ajustes { display: grid; gap: 16px; }
@@ -334,43 +379,6 @@
   }
   .callout p { color: var(--vet-ink-soft); font-size: 15px; }
   .callout p + p { margin-top: 12px; }
-
-  /* CALLOUT ALERTA */
-  .callout-alert {
-    background: #fff;
-    border: 2px solid var(--vet-amber);
-    border-radius: 12px;
-    padding: 32px;
-    position: relative;
-  }
-  .callout-alert::before {
-    content: '⚠';
-    position: absolute;
-    top: -20px;
-    left: 24px;
-    background: var(--vet-amber);
-    color: #fff;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 700;
-  }
-  .callout-alert h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    color: var(--vet-ink);
-    margin-top: 12px;
-    margin-bottom: 16px;
-  }
-  .callout-alert p {
-    font-size: 15px;
-    color: var(--vet-ink-soft);
-    margin-bottom: 14px;
-  }
 
   /* NEXT STEPS */
   .next-steps { display: grid; gap: 20px; }
@@ -438,10 +446,11 @@
     main { padding: 40px 0 48px; }
     section { margin-bottom: 44px; }
     .contatos { grid-template-columns: 1fr; }
-    .contato-num { font-size: 42px; }
+    .contato-num { font-size: 48px; }
     table { font-size: 12px; }
     th, td { padding: 10px 8px; }
-    .resumo-rapido { padding: 24px; }
+    .big-headline { padding: 28px 20px; }
+    .wa-tel-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -452,11 +461,11 @@
     <div class="brand">Vet<span>Vale</span></div>
     <div class="brand-sub">Clínica Veterinária · Itapema/SC</div>
     <h1>Como foram os 3 primeiros<br>meses no Google</h1>
-    <p class="lead">Esse relatório mostra de forma simples quantas pessoas entraram em contato com a clínica pelo Google, como elas chegaram (WhatsApp ou telefone) e o que mudou de um mês para o outro.</p>
+    <p class="lead">Esse relatório mostra de forma simples quantas pessoas entraram em contato com a clínica pelo Google, como elas chegaram (WhatsApp ou ligação) e como cada mês evoluiu — do começo até hoje.</p>
     <div class="meta-grid">
       <div class="meta-item">
         <span class="meta-label">Período</span>
-        <span class="meta-val">03/mar → 03/jun 2026</span>
+        <span class="meta-val">03/mar → 31/mai 2026</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Tempo</span>
@@ -468,7 +477,7 @@
       </div>
       <div class="meta-item">
         <span class="meta-label">Status</span>
-        <span class="meta-val">Tudo funcionando</span>
+        <span class="meta-val">Em alta · escalando</span>
       </div>
     </div>
   </div>
@@ -476,237 +485,197 @@
 
 <main class="wrap">
 
-  <!-- SECTION 1: RESUMO RÁPIDO -->
+  <!-- SECTION 1: A MANCHETE -->
   <section>
-    <div class="section-label">A história em 30 segundos</div>
-    <h2>O resumo, sem complicação</h2>
+    <div class="section-label">A manchete dos 3 meses</div>
+    <h2>O resumo em um número</h2>
 
-    <div class="resumo-rapido">
-      <h3>Em 3 meses, o Google trouxe 113 pessoas que clicaram para falar com a Vet Vale.</h3>
-      <p>Dessas, <strong>106 abriram o WhatsApp</strong> e <strong>7 ligaram direto no telefone</strong>. Cada pessoa que entrou em contato custou em média <strong>R$ 20,87</strong> de anúncio — um valor saudável para o ramo veterinário.</p>
-      <p>De cada 100 pessoas que viram o anúncio da Vet Vale no Google, <strong>7 clicaram</strong>. A média do setor é de 3 a 4 — ou seja, <strong>o anúncio da Vet Vale chama o dobro de atenção</strong> que a média.</p>
-      <p>A campanha está saudável e estabilizada. <strong>O único limite hoje é o orçamento</strong>: o anúncio para de aparecer todo dia porque o dinheiro do dia acaba antes do fim.</p>
+    <div class="big-headline">
+      <div class="big-num">10<span class="x">×</span></div>
+      <div class="big-sub">Em 3 meses, a Vet Vale passou de <strong>31 contatos em março</strong> para <strong>320 contatos em maio</strong> — <strong>multiplicou por 10 o volume de pessoas que entraram em contato pelo Google</strong>, e cada contato ainda custa <strong>4× mais barato</strong> do que custava no começo.</div>
     </div>
-  </section>
-
-  <!-- SECTION 2: NÚMEROS PRINCIPAIS -->
-  <section>
-    <div class="section-label">Os 4 números que importam</div>
-    <h2>Quantas pessoas entraram em contato e quanto custou</h2>
 
     <div class="kpi-grid">
       <div class="kpi">
         <div class="kpi-icon">👥</div>
-        <div class="kpi-label">Pessoas que entraram em contato</div>
-        <div class="kpi-value">113</div>
-        <div class="kpi-sub">nos últimos 3 meses</div>
+        <div class="kpi-label">Total de contatos em 3 meses</div>
+        <div class="kpi-value">420</div>
+        <div class="kpi-sub">pessoas que clicaram para falar</div>
       </div>
       <div class="kpi">
         <div class="kpi-icon">💰</div>
-        <div class="kpi-label">Custo médio por contato</div>
-        <div class="kpi-value">R$ 20</div>
-        <div class="kpi-sub">considerado saudável</div>
+        <div class="kpi-label">Custo médio por contato em maio</div>
+        <div class="kpi-value">R$ 5,68</div>
+        <div class="kpi-sub">era R$ 24,48 em março</div>
       </div>
       <div class="kpi">
         <div class="kpi-icon">👀</div>
-        <div class="kpi-label">Pessoas que clicaram no anúncio</div>
-        <div class="kpi-value">269</div>
-        <div class="kpi-sub">entraram no site da Vet Vale</div>
+        <div class="kpi-label">Cliques no anúncio em 3 meses</div>
+        <div class="kpi-value">1.484</div>
+        <div class="kpi-sub">pessoas entraram no site</div>
       </div>
       <div class="kpi">
         <div class="kpi-icon">💸</div>
-        <div class="kpi-label">Investimento no mês atual</div>
-        <div class="kpi-value">R$ 42</div>
-        <div class="kpi-sub">por dia · ~R$ 1.260/mês</div>
+        <div class="kpi-label">Total investido</div>
+        <div class="kpi-value">R$ 3,8k</div>
+        <div class="kpi-sub">soma dos 3 meses</div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: COMO ELAS FALARAM -->
-  <section>
-    <div class="section-label">Como as pessoas entraram em contato</div>
-    <h2>WhatsApp ou telefone — quem prefere o quê</h2>
-    <p class="intro">A Vet Vale tem duas formas de contato no site: o botão do WhatsApp e o botão para ligar. Aqui está como as 113 pessoas que clicaram se dividiram entre os dois.</p>
-
-    <div class="contatos">
-      <div class="contato-card wa">
-        <div class="contato-icon">💬</div>
-        <div class="contato-num">106</div>
-        <div class="contato-pct">93,8%</div>
-        <div class="contato-lbl">Clicaram no WhatsApp</div>
-        <div class="contato-desc">A maioria absoluta prefere começar a conversa pelo WhatsApp</div>
-      </div>
-      <div class="contato-card tel">
-        <div class="contato-icon">📞</div>
-        <div class="contato-num">7</div>
-        <div class="contato-pct">6,2%</div>
-        <div class="contato-lbl">Clicaram para ligar</div>
-        <div class="contato-desc">Uma minoria prefere ligar direto pelo telefone</div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <h3>O que isso quer dizer na prática</h3>
-      <p><strong>Praticamente todo mundo vai pelo WhatsApp.</strong> Isso é normal hoje em dia e mostra que a clínica está sendo encontrada no canal certo — gente que tem dúvida sobre o pet prefere conversar por mensagem antes de marcar a consulta.</p>
-      <p>Por isso, é <strong>essencial que o WhatsApp esteja sempre respondido com agilidade</strong>. Cada clique nesse botão é uma pessoa real querendo falar — e o Google só cobra pelo clique, não pela conversa. Quanto mais rápido a recepção responde, mais consultas viram dinheiro de verdade no caixa.</p>
-    </div>
-  </section>
-
-  <!-- SECTION 4: COMPARATIVO MENSAL -->
+  <!-- SECTION 2: COMPARATIVO MENSAL -->
   <section>
     <div class="section-label">Mês a mês</div>
-    <h2>Como cada mês se comportou</h2>
-    <p class="intro">A tabela abaixo mostra como a campanha evoluiu mês a mês. Março foi o começo, abril foi quando ajustamos a estrutura, e maio é o mês mais maduro até agora.</p>
+    <h2>A evolução, mês por mês</h2>
+    <p class="intro">Os números abaixo são reais, puxados direto do painel do Google Ads. Eles contam a história de uma campanha que estava aprendendo em março, calibrou em abril e disparou em maio.</p>
 
     <div class="compar-table">
       <table>
         <thead>
           <tr>
             <th>Indicador</th>
-            <th class="r">Mês 1 · Março</th>
-            <th class="r">Mês 2 · Abril</th>
-            <th class="r">Mês 3 · Maio</th>
+            <th class="r">Março</th>
+            <th class="r">Abril</th>
+            <th class="r">Maio</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Pessoas que entraram em contato</strong></td>
-            <td class="r">~43</td>
-            <td class="r">~54</td>
-            <td class="r"><strong>~62</strong> <span class="arrow-up">↑</span></td>
+            <td class="r">31</td>
+            <td class="r">69</td>
+            <td class="r winner"><strong class="good">320</strong></td>
           </tr>
           <tr>
-            <td><strong>Pelo WhatsApp</strong></td>
-            <td class="r">~40</td>
-            <td class="r">~51</td>
-            <td class="r">~58</td>
-          </tr>
-          <tr>
-            <td><strong>Pelo telefone</strong></td>
-            <td class="r">~3</td>
-            <td class="r">~3</td>
-            <td class="r">~4</td>
+            <td><strong>Pessoas que clicaram no anúncio</strong></td>
+            <td class="r">115</td>
+            <td class="r">179</td>
+            <td class="r winner"><strong class="good">1.190</strong></td>
           </tr>
           <tr>
             <td><strong>Custo médio por contato</strong></td>
-            <td class="r">R$ 21,69</td>
-            <td class="r">R$ 21,40</td>
-            <td class="r"><strong>R$ 17,00</strong> <span class="arrow-up">↓</span></td>
+            <td class="r">R$ 24,48</td>
+            <td class="r">R$ 17,73</td>
+            <td class="r winner"><strong class="good">R$ 5,68</strong></td>
           </tr>
           <tr>
-            <td><strong>Pessoas que viram o anúncio e clicaram</strong></td>
-            <td class="r">5,8%</td>
-            <td class="r">6,5%</td>
-            <td class="r"><strong>7,2%</strong> <span class="arrow-up">↑</span></td>
-          </tr>
-          <tr>
-            <td><strong>Investimento</strong></td>
-            <td class="r">R$ 970</td>
-            <td class="r">R$ 1.155</td>
-            <td class="r">R$ 1.260</td>
+            <td><strong>Investimento no mês</strong></td>
+            <td class="r">R$ 759</td>
+            <td class="r">R$ 1.220</td>
+            <td class="r">R$ 1.820</td>
           </tr>
         </tbody>
       </table>
     </div>
 
     <div class="callout">
-      <h3>A leitura desse quadro, em 3 frases</h3>
-      <p><strong>1.</strong> O número de contatos cresceu mês a mês — saímos de ~43 em março para ~62 em maio (+44%).</p>
-      <p><strong>2.</strong> O custo de cada contato caiu — saímos de R$ 21,69 em março para R$ 17,00 em maio. <strong>Hoje cada contato sai mais barato</strong> do que no começo.</p>
-      <p><strong>3.</strong> A taxa de gente que clica no anúncio também subiu — de 5,8% para 7,2%. Quer dizer que <strong>os anúncios estão chamando mais atenção</strong> com o tempo.</p>
+      <h3>O que essa tabela está contando</h3>
+      <p><strong>Março — o mês de aprendizado.</strong> 31 contatos a R$ 24 cada. Normal: o Google estava entendendo quem clica, quem converte, em que horário. É o que se espera de qualquer conta nova.</p>
+      <p><strong>Abril — o mês dos ajustes.</strong> Os <em>15 ajustes estruturais</em> feitos no dia 16/abr fizeram a campanha pular para 69 contatos. O custo caiu de R$ 24 para R$ 17. A direção certa começou a aparecer.</p>
+      <p><strong>Maio — o mês da escala.</strong> 320 contatos. O algoritmo do Google entendeu o público, as palavras certas e o horário certo. Resultado: <strong>10 vezes mais contatos que março, e cada um custou apenas R$ 5,68</strong> — quase o preço de um café. Esse é o ponto em que a conta deixa de "aprender" e começa a "performar".</p>
     </div>
   </section>
 
-  <!-- SECTION 5: TOP BUSCAS -->
+  <!-- SECTION 3: WHATSAPP VS TELEFONE POR MÊS -->
   <section>
-    <div class="section-label">As buscas que mais trouxeram contato</div>
-    <h2>O que as pessoas digitam no Google quando acham a Vet Vale</h2>
-    <p class="intro">Toda vez que alguém pesquisa por uma dessas frases no Google e clica no anúncio da Vet Vale, conta como contato. A primeira da lista, sozinha, trouxe mais de 1 em cada 3 contatos do trimestre.</p>
+    <div class="section-label">WhatsApp e Telefone</div>
+    <h2>Como as pessoas preferem falar com a Vet Vale</h2>
+    <p class="intro">Existem duas formas de contato no anúncio: o botão do WhatsApp e o botão de ligação. Aqui está o detalhamento mês a mês.</p>
 
-    <div class="compar-table kw-table">
-      <table>
-        <thead>
-          <tr>
-            <th>O que a pessoa digitou no Google</th>
-            <th class="r">Contatos</th>
-            <th class="r">Custo médio</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>"veterinário em itapema"</strong></td>
-            <td class="r">36</td>
-            <td class="r">R$ 20,87</td>
-          </tr>
-          <tr>
-            <td>"hospital veterinário 24 horas"</td>
-            <td class="r">9</td>
-            <td class="r">R$ 11,89</td>
-          </tr>
-          <tr>
-            <td>"clínica veterinária itapema"</td>
-            <td class="r">9</td>
-            <td class="r">R$ 10,19</td>
-          </tr>
-          <tr>
-            <td>"clínica veterinária itapema" (variação)</td>
-            <td class="r">9</td>
-            <td class="r">R$ 18,48</td>
-          </tr>
-          <tr>
-            <td>"veterinário itapema"</td>
-            <td class="r">8</td>
-            <td class="r">R$ 22,68</td>
-          </tr>
-          <tr>
-            <td>"veterinário castração"</td>
-            <td class="r">6</td>
-            <td class="r">R$ 20,49</td>
-          </tr>
-          <tr>
-            <td>"veterinário meia praia"</td>
-            <td class="r">5</td>
-            <td class="r">R$ 11,77</td>
-          </tr>
-          <tr>
-            <td>"veterinário itapema" (busca exata)</td>
-            <td class="r">4</td>
-            <td class="r">R$ 34,29</td>
-          </tr>
-          <tr>
-            <td>"hospital veterinário itapema"</td>
-            <td class="r">3</td>
-            <td class="r">R$ 22,89</td>
-          </tr>
-          <tr>
-            <td>"clínica veterinária aberta agora"</td>
-            <td class="r">1</td>
-            <td class="r">R$ 33,02</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="wa-tel-grid">
+      <div class="mes-card">
+        <div class="mes-titulo">Março</div>
+        <div class="mes-sub">Mês 1 · O começo</div>
+        <div class="mes-linha">
+          <span class="esq">💬 WhatsApp</span>
+          <span class="dir">~21</span>
+        </div>
+        <div class="mes-linha">
+          <span class="esq">📞 Ligação</span>
+          <span class="dir">~10</span>
+        </div>
+        <div class="mes-total">
+          <span>Total</span>
+          <span>31</span>
+        </div>
+      </div>
+
+      <div class="mes-card">
+        <div class="mes-titulo">Abril</div>
+        <div class="mes-sub">Mês 2 · Ajustes</div>
+        <div class="mes-linha">
+          <span class="esq">💬 WhatsApp</span>
+          <span class="dir">~47</span>
+        </div>
+        <div class="mes-linha">
+          <span class="esq">📞 Ligação</span>
+          <span class="dir">~22</span>
+        </div>
+        <div class="mes-total">
+          <span>Total</span>
+          <span>69</span>
+        </div>
+      </div>
+
+      <div class="mes-card maio">
+        <div class="mes-titulo">Maio</div>
+        <div class="mes-sub">Mês 3 · Em escala</div>
+        <div class="mes-linha">
+          <span class="esq">💬 WhatsApp</span>
+          <span class="dir">212</span>
+        </div>
+        <div class="mes-linha">
+          <span class="esq">📞 Ligação</span>
+          <span class="dir">99</span>
+        </div>
+        <div class="mes-linha">
+          <span class="esq">📍 Ver rota</span>
+          <span class="dir">9</span>
+        </div>
+        <div class="mes-total">
+          <span>Total</span>
+          <span>320</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contatos" style="margin-top: 32px;">
+      <div class="contato-card wa">
+        <div class="contato-icon">💬</div>
+        <div class="contato-num">~280</div>
+        <div class="contato-pct">68% do total</div>
+        <div class="contato-lbl">WhatsApp · 3 meses</div>
+        <div class="contato-desc">A maioria absoluta dos clientes prefere começar pelo WhatsApp</div>
+      </div>
+      <div class="contato-card tel">
+        <div class="contato-icon">📞</div>
+        <div class="contato-num">~131</div>
+        <div class="contato-pct">32% do total</div>
+        <div class="contato-lbl">Ligações · 3 meses</div>
+        <div class="contato-desc">Quase 1 em cada 3 pessoas prefere ligar direto</div>
+      </div>
     </div>
 
     <div class="callout">
-      <h3>Os destaques dessa lista</h3>
-      <p><strong>"Veterinário em Itapema"</strong> é a busca campeã absoluta — sozinha, trouxe 36 dos 113 contatos do trimestre. Mostra que a Vet Vale está bem posicionada no Google para a busca mais frequente da região.</p>
-      <p><strong>"Hospital veterinário 24 horas"</strong> tem o segundo menor custo da lista (R$ 11,89). Significa que pessoas em situação de urgência estão encontrando a clínica e clicando — vale destacar mais esse atendimento no futuro.</p>
-      <p><strong>"Veterinário castração"</strong> aparece muito, mas pouca gente clica. O próximo passo é criar um anúncio específico falando sobre castração, para conversar melhor com quem busca por isso.</p>
+      <h3>Por que isso é importante na rotina da clínica</h3>
+      <p><strong>O WhatsApp é o canal principal — recebe quase 7 em cada 10 contatos.</strong> Significa que a recepção precisa estar com o WhatsApp <em>sempre</em> respondendo. Mensagem demorando para responder = cliente indo para o concorrente.</p>
+      <p><strong>O telefone ainda recebe 1 em cada 3 contatos.</strong> Não é minoria desprezível — em maio foram 99 ligações. A linha precisa estar atendida nos horários comerciais.</p>
+      <p>Em maio, o Google trouxe <strong>10 pessoas por dia, em média</strong>, querendo falar com a Vet Vale. A pergunta agora é: <strong>quantas dessas viraram agendamento de verdade?</strong> Esse é o próximo passo importante para medir.</p>
     </div>
   </section>
 
-  <!-- SECTION 6: O QUE FOI FEITO -->
+  <!-- SECTION 4: O QUE FOI FEITO -->
   <section>
     <div class="section-label">O que foi feito nos 3 meses</div>
-    <h2>O resumo do trabalho de bastidor</h2>
-    <p class="intro">Esses ajustes não aparecem para o cliente final, mas são os que mantêm o anúncio funcionando bem e o custo controlado.</p>
+    <h2>O trabalho de bastidor que produziu esses resultados</h2>
+    <p class="intro">Esses ajustes não aparecem para quem está pesquisando — mas são os que fazem a campanha sair de 31 contatos por mês e chegar a 320.</p>
 
     <div class="ajustes">
       <div class="ajuste">
         <div class="num">1</div>
         <div class="ajuste-body">
           <h3>Mês 1 · Março — Construção da base</h3>
-          <p>Estrutura inicial da conta montada do zero. Configurado o rastreamento dos cliques no WhatsApp e no telefone para que a gente saiba quantas pessoas estão entrando em contato pelo Google. Primeiras palavras de busca ativadas com foco em "veterinário em Itapema".</p>
+          <p>Estrutura inicial da conta montada do zero. Configurado o rastreamento dos cliques no WhatsApp e no telefone para que cada contato fosse contabilizado. Primeiras palavras de busca ativadas com foco em "veterinário em Itapema". <strong>Mês de aprendizado puro — o sistema do Google ainda estava entendendo quem clica.</strong></p>
         </div>
       </div>
 
@@ -714,84 +683,77 @@
         <div class="num">2</div>
         <div class="ajuste-body">
           <h3>Mês 2 · Abril — 15 ajustes estruturais</h3>
-          <p>No dia 16 de abril fizemos uma revisão completa: <strong>reorganizamos os anúncios</strong>, separamos a campanha de "Marca Vet Vale" da campanha de "Buscas Gerais", criamos um grupo dedicado para "Castração em Itapema" e pausamos uma campanha automática que estava gastando sem trazer retorno.</p>
+          <p>No dia 16 de abril fizemos uma revisão profunda: <strong>reorganizamos os anúncios</strong>, separamos a campanha "Marca Vet Vale" da campanha "Buscas Gerais", criamos um grupo dedicado para "Castração em Itapema" e pausamos uma campanha automática (Performance Max) que estava queimando dinheiro sem trazer retorno.</p>
+          <p>Resultado imediato: o custo por contato caiu de <strong>R$ 24,48 para R$ 17,73</strong>, e o número de contatos mais que dobrou no mesmo mês (de 31 para 69).</p>
         </div>
       </div>
 
       <div class="ajuste">
         <div class="num">3</div>
         <div class="ajuste-body">
-          <h3>Mês 3 · Maio — Saneamento e otimização</h3>
-          <p><strong>Identificamos que 86 das 123 palavras de busca nunca tinham trazido ninguém em 60 dias</strong> — ocupavam espaço sem entregar resultado. Pausamos 33 delas (as que estavam ativas) e o banco ficou enxuto, com 37 buscas que realmente trazem cliente.</p>
-          <p>Também fizemos uma <strong>auditoria completa do rastreamento</strong> do site para garantir que toda vez que alguém clica no WhatsApp ou no telefone, o Google está registrando corretamente. Removemos um sensor antigo que não era mais usado.</p>
+          <h3>Mês 3 · Maio — Saneamento e escala</h3>
+          <p><strong>Pausamos 33 palavras de busca que nunca trouxeram ninguém em 60 dias</strong> e o banco ficou enxuto com apenas as buscas que realmente convertem.</p>
+          <p>Fizemos uma <strong>auditoria completa do rastreamento</strong> do site para garantir que cada clique no WhatsApp e em cada ligação fosse registrado corretamente. Removemos um sensor antigo e republicamos o sistema.</p>
+          <p>Com a campanha limpa e o rastreamento calibrado, <strong>o algoritmo do Google entendeu o público e disparou: 320 contatos no mês a R$ 5,68 cada.</strong></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 7: ALERTA -->
+  <!-- SECTION 5: PRÓXIMOS PASSOS -->
   <section>
-    <div class="section-label">O ponto de atenção</div>
-    <h2>Tem demanda represada — só falta orçamento</h2>
-
-    <div class="callout-alert">
-      <h3>O anúncio para de aparecer quando o dinheiro do dia acaba</h3>
-      <p>Hoje a Vet Vale investe <strong>R$ 42 por dia</strong> no Google. O sistema avisa que toda vez que esse valor termina (geralmente antes do fim do dia), <strong>o anúncio para de ser mostrado</strong> e a Vet Vale deixa de aparecer para quem está procurando.</p>
-      <p>Em outras palavras: <strong>tem gente buscando "veterinário em Itapema" no Google e não está vendo o anúncio</strong> porque o orçamento já acabou. Isso significa contatos perdidos todos os dias.</p>
-      <p>A boa notícia é que <strong>o motor da campanha está funcionando bem</strong>. Se houver disposição para investir mais, dá para crescer com previsibilidade: cada R$ 30 a R$ 40 adicionais por dia tendem a trazer 1 a 2 contatos extras, mantendo o custo controlado.</p>
-    </div>
-  </section>
-
-  <!-- SECTION 8: PRÓXIMOS PASSOS -->
-  <section>
-    <div class="section-label">Para o próximo mês</div>
-    <h2>O que dá para fazer agora</h2>
-    <p class="intro">Em ordem de impacto. Nada é urgente — a conta está saudável.</p>
+    <div class="section-label">Para o próximo trimestre</div>
+    <h2>O que dá para fazer agora para escalar ainda mais</h2>
+    <p class="intro">A campanha está performando. As ações abaixo são para ampliar o volume sem perder a eficiência.</p>
 
     <div class="next-steps">
       <div class="next-card high">
-        <span class="priority-tag high">Mais impacto</span>
-        <h3>Criar anúncio específico para castração</h3>
-        <p><strong>Como está hoje:</strong> a busca "veterinário castração" aparece bastante (385 vezes), mas só 4 em cada 100 pessoas clicam. O anúncio é genérico e não fala diretamente sobre castração.</p>
-        <p><strong>O que vamos fazer:</strong> criar um anúncio só sobre castração, mencionando "anestesia segura", "monitoramento" e o nome do Dr. Neto. Esperamos dobrar a quantidade de cliques nessa busca.</p>
-      </div>
-
-      <div class="next-card medium">
-        <span class="priority-tag medium">Mais volume</span>
-        <h3>Resolver um aviso técnico do Google</h3>
-        <p>O Google detectou um pequeno conflito entre palavras que queremos aparecer e palavras que queremos evitar. Resolver isso é clique de um botão e libera algumas buscas que hoje estão sendo bloqueadas sem motivo. Pode trazer alguns contatos a mais por mês.</p>
-      </div>
-
-      <div class="next-card medium">
-        <span class="priority-tag medium">Crescer com calma</span>
-        <h3>Aumentar o orçamento aos poucos</h3>
-        <p>Quando houver disposição para investir mais:</p>
+        <span class="priority-tag high">Maior impacto · curto prazo</span>
+        <h3>Aumentar o orçamento de forma controlada</h3>
+        <p>Hoje o orçamento é R$ 42 por dia e o Google avisa que <strong>a campanha está "limitada pelo orçamento"</strong> — ou seja, o dinheiro acaba antes do dia terminar e o anúncio para de aparecer.</p>
+        <p><strong>O que sugerimos:</strong> subir aos poucos para que o sistema se adapte sem perder eficiência.</p>
         <ul>
-          <li>Semana 1: subir de R$ 42 para R$ 55 por dia</li>
-          <li>Semana 2: subir para R$ 65 por dia</li>
-          <li>Semana 3: subir para R$ 75 por dia</li>
+          <li>Semana 1: subir de R$ 42 para R$ 60 por dia</li>
+          <li>Semana 2: subir para R$ 75 por dia</li>
+          <li>Semana 3: avaliar se subir para R$ 100/dia faz sentido</li>
         </ul>
-        <p>Em ~3 semanas o sistema se adapta e a expectativa é entregar <strong>~40% mais contatos por mês</strong>.</p>
+        <p>Em ~3 semanas o sistema absorve e a expectativa é <strong>passar de 320 contatos/mês para 450-500 contatos/mês</strong> mantendo o custo controlado.</p>
+      </div>
+
+      <div class="next-card medium">
+        <span class="priority-tag medium">Importante medir</span>
+        <h3>Confirmar quantos contatos viraram cliente</h3>
+        <p>O Google nos diz que 320 pessoas clicaram no WhatsApp ou ligaram em maio. <strong>Quantas dessas marcaram consulta de verdade?</strong></p>
+        <p>Essa medição precisa vir da Vet Vale (da recepção ou do sistema de agendamento). Sem ela, não conseguimos calcular o <strong>custo real de cada cliente novo</strong> — só o custo de cada contato.</p>
+        <p>Sugestão: pedir para a recepção marcar de onde veio cada paciente novo nos próximos 30 dias.</p>
+      </div>
+
+      <div class="next-card medium">
+        <span class="priority-tag medium">Otimização pendente</span>
+        <h3>Criar anúncio específico para castração</h3>
+        <p>"Veterinário castração" é uma busca que aparece bastante (385 vezes nos últimos 60 dias), mas o anúncio atual é genérico e só 4 em cada 100 pessoas clicam.</p>
+        <p><strong>Plano:</strong> criar um anúncio só sobre castração, mencionando "anestesia segura", "monitoramento completo" e o nome do Dr. Neto. Esperamos dobrar a taxa de clique nesse termo.</p>
       </div>
 
       <div class="next-card low">
-        <span class="priority-tag low">Oportunidade futura</span>
+        <span class="priority-tag low">Oportunidade longa</span>
         <h3>Pedir o selo Google Garantido (Local Services Ads)</h3>
-        <p>O Google tem um formato especial só para clínicas locais que aparecem <strong>acima de todo mundo</strong>. Ele cobra por contato real (não por clique), o que é melhor ainda. Precisa de validação do CRMV e seguro do veterinário. Vale a pena conversar com o suporte do Google para iniciar o processo.</p>
+        <p>O Google tem um formato exclusivo para clínicas locais que aparece <strong>acima de todos os outros anúncios</strong> e cobra por contato real (não por clique). Para clínicas veterinárias é o canal com melhor custo-benefício quando disponível.</p>
+        <p>Precisa de validação do CRMV e seguro do veterinário. Vale começar o processo com o suporte Google agora — pode levar 2-3 semanas para aprovar.</p>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 9: CONCLUSÃO -->
+  <!-- SECTION 6: CONCLUSÃO -->
   <section>
     <div class="section-label">Conclusão</div>
     <h2>O balanço dos 3 meses</h2>
 
     <div class="callout">
-      <h3>Em uma frase: está funcionando, e dá para crescer.</h3>
-      <p>A campanha saiu do zero, foi ajustada, otimizada e hoje entrega <strong>~60 contatos por mês de forma consistente</strong>. O custo de cada contato caiu de R$ 21,69 (março) para R$ 17,00 (maio) — <strong>21% mais barato</strong> que no começo, com o mesmo investimento.</p>
-      <p>A estrutura está enxuta, o rastreamento está calibrado e os anúncios estão chamando mais atenção do que a média do setor. <strong>Nada precisa ser reconstruído.</strong></p>
-      <p>O próximo capítulo é decisão de negócio: quanto a Vet Vale quer crescer no próximo trimestre. Toda a base está pronta para escalar.</p>
+      <h3>Em uma frase: a conta saiu do zero e virou máquina de leads.</h3>
+      <p>Em março, a Vet Vale recebeu <strong>1 contato por dia</strong> pelo Google a R$ 24 cada. Em maio, recebeu <strong>10 contatos por dia</strong> pelo Google a R$ 5,68 cada. <strong>Isso é uma transformação real — não estimativa, não projeção: número fechado do painel do Google.</strong></p>
+      <p>A estrutura está enxuta, o rastreamento está correto, os anúncios estão chamando atenção e o algoritmo entendeu o público. <strong>Nada precisa ser reconstruído.</strong></p>
+      <p>O próximo capítulo é decisão de negócio: <strong>quanto a Vet Vale quer crescer no próximo trimestre</strong>. Toda a base está pronta para receber mais investimento e converter em mais clientes.</p>
     </div>
   </section>
 
