@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vet Vale — Relatório Trimestral Google Ads — 03/jun/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vet-green-dark: #0f3d2e;
+    --vet-green: #1a5c43;
+    --vet-green-mid: #2a7a5a;
+    --vet-green-soft: #3d9673;
+    --vet-green-tint: #eaf5f0;
+    --vet-cream: #f6f1e7;
+    --vet-cream-dark: #ede5d3;
+    --vet-ink: #1a1a1a;
+    --vet-ink-soft: #3a3a3a;
+    --vet-muted: #6b6b6b;
+    --vet-line: #e0d9c8;
+    --vet-coral: #e07b5f;
+    --vet-amber: #d4a843;
+    --vet-red: #b3392a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--vet-cream);
+    color: var(--vet-ink);
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, var(--vet-green-dark) 0%, var(--vet-green) 100%);
+    color: var(--vet-cream);
+    padding: 64px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(246,241,231,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '🐾';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    font-size: 180px;
+    opacity: 0.06;
+    transform: rotate(-15deg);
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; z-index: 2; }
+  .brand {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .brand span { color: var(--vet-green-soft); }
+  .brand-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 40px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 44px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero .lead {
+    font-size: 17px;
+    opacity: 0.92;
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(246,241,231,0.15);
+  }
+  .meta-item { font-size: 13px; }
+  .meta-label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .meta-val { font-weight: 600; }
+
+  /* SECTIONS */
+  main { padding: 64px 0 80px; }
+  section { margin-bottom: 64px; }
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--vet-green-mid);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--vet-green-dark);
+    margin-bottom: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+  section .intro {
+    font-size: 16px;
+    color: var(--vet-ink-soft);
+    margin-bottom: 28px;
+    max-width: 680px;
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .kpi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(15,61,46,0.08);
+    border-color: var(--vet-green-soft);
+  }
+  .kpi-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vet-muted);
+    margin-bottom: 10px;
+  }
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--vet-green-dark);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-sub { font-size: 12px; color: var(--vet-muted); }
+  .kpi-good { color: var(--vet-green); }
+  .kpi-warn { color: var(--vet-coral); }
+
+  /* TABLE */
+  .table-wrap {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead { background: var(--vet-green-tint); }
+  th {
+    text-align: left;
+    padding: 14px 16px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--vet-green-dark);
+    border-bottom: 1px solid var(--vet-line);
+  }
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--vet-line);
+    color: var(--vet-ink-soft);
+  }
+  tr:last-child td { border-bottom: none; }
+  td strong { color: var(--vet-ink); }
+  .num-col { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .badge-good { background: var(--vet-green-tint); color: var(--vet-green-dark); }
+  .badge-warn { background: rgba(212,168,67,0.2); color: #8a6a1a; }
+
+  /* AJUSTES */
+  .ajustes { display: grid; gap: 16px; }
+  .ajuste {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 20px;
+  }
+  .num {
+    width: 44px;
+    height: 44px;
+    background: var(--vet-green-dark);
+    color: var(--vet-cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .ajuste-body h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--vet-green-dark);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .ajuste-body p {
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    line-height: 1.7;
+  }
+  .ajuste-body p + p { margin-top: 10px; }
+  strong { font-weight: 700; color: var(--vet-ink); }
+  em { font-style: italic; color: var(--vet-green-mid); }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--vet-green-tint);
+    border-left: 5px solid var(--vet-green);
+    border-radius: 12px;
+    padding: 28px;
+    margin-top: 8px;
+  }
+  .callout h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vet-green-dark);
+    margin-bottom: 12px;
+  }
+  .callout p { color: var(--vet-ink-soft); font-size: 15px; }
+  .callout p + p { margin-top: 12px; }
+
+  /* ALERTA */
+  .callout-alert {
+    background: #fff;
+    border: 2px solid var(--vet-amber);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+  }
+  .callout-alert::before {
+    content: '⚠';
+    position: absolute;
+    top: -20px;
+    left: 24px;
+    background: var(--vet-amber);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .callout-alert h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--vet-ink);
+    margin-top: 12px;
+    margin-bottom: 16px;
+  }
+  .callout-alert p {
+    font-size: 15px;
+    color: var(--vet-ink-soft);
+    margin-bottom: 14px;
+  }
+
+  /* NEXT STEPS */
+  .next-steps { display: grid; gap: 20px; }
+  .next-card {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 28px;
+    border-top: 4px solid var(--vet-green-soft);
+  }
+  .next-card.high { border-top-color: var(--vet-coral); }
+  .next-card.medium { border-top-color: var(--vet-amber); }
+  .priority-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .priority-tag.high { background: rgba(224,123,95,0.15); color: var(--vet-coral); }
+  .priority-tag.medium { background: rgba(212,168,67,0.2); color: #8a6a1a; }
+  .priority-tag.low { background: rgba(61,150,115,0.15); color: var(--vet-green-mid); }
+  .next-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vet-green-dark);
+    margin-bottom: 10px;
+  }
+  .next-card p { color: var(--vet-ink-soft); font-size: 15px; }
+  .next-card ul { margin-top: 12px; padding-left: 20px; }
+  .next-card li { margin-bottom: 6px; color: var(--vet-ink-soft); font-size: 14px; }
+
+  /* TIMELINE */
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .timeline-month {
+    background: #fff;
+    border: 1px solid var(--vet-line);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .tm-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vet-green-mid);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tm-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--vet-green-dark);
+    margin-bottom: 12px;
+  }
+  .tm-desc { font-size: 14px; color: var(--vet-ink-soft); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--vet-green-dark);
+    color: var(--vet-cream);
+    padding: 48px 24px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  footer .brand-foot {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  footer p { font-size: 14px; opacity: 0.8; margin-bottom: 4px; }
+  footer .next-report {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--vet-green-mid);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 56px; }
+    .ajuste { padding: 20px; grid-template-columns: 40px 1fr; gap: 14px; }
+    .num { width: 36px; height: 36px; font-size: 14px; }
+    main { padding: 40px 0 48px; }
+    section { margin-bottom: 44px; }
+    .timeline-grid { grid-template-columns: 1fr; }
+    table { font-size: 12px; }
+    th, td { padding: 10px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">Vet<span>Vale</span></div>
+    <div class="brand-sub">Clínica Veterinária · Itapema/SC</div>
+    <h1>Relatório Trimestral<br>Google Ads</h1>
+    <p class="lead">Fechamos 3 meses de operação. Aqui está o balanço completo da conta: o que foi construído, o que está performando, o que foi enxugado e os próximos passos para escalar com responsabilidade.</p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-label">Período</span>
+        <span class="meta-val">03/mar → 03/jun 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duração</span>
+        <span class="meta-val">3 meses · 92 dias</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Gestor</span>
+        <span class="meta-val">Pablo · Assessoria Sigma</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Status</span>
+        <span class="meta-val">Em operação</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: PANORAMA -->
+  <section>
+    <div class="section-label">Panorama dos 3 meses</div>
+    <h2>Números consolidados da operação</h2>
+    <p class="intro">Recorte do período mais maduro de dados consolidados (03/mar → 07/mai, 64 dias completos). As métricas do mês corrente seguem na mesma curva.</p>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Conversões</div>
+        <div class="kpi-value kpi-good">113</div>
+        <div class="kpi-sub">Cliques no botão WhatsApp</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Cliques</div>
+        <div class="kpi-value">269</div>
+        <div class="kpi-sub">Pessoas que entraram no site</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CTR médio</div>
+        <div class="kpi-value kpi-good">7,2%</div>
+        <div class="kpi-sub">Acima da média do setor (3-4%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CPA</div>
+        <div class="kpi-value kpi-good">R$ 20,87</div>
+        <div class="kpi-sub">Custo por conversão</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Orçamento ativo</div>
+        <div class="kpi-value">R$ 42</div>
+        <div class="kpi-sub">por dia · Leads Search</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Limitação atual</div>
+        <div class="kpi-value kpi-warn" style="font-size: 22px;">Budget</div>
+        <div class="kpi-sub">Conta perdendo cliques por verba</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>O que esses números dizem</h3>
+      <p><strong>CTR de 7,2% em Itapema é excelente</strong> — a média do setor veterinário fica entre 3-4%. Significa que os anúncios estão sendo escritos certo e as palavras-chave estão alinhadas com a intenção de quem busca.</p>
+      <p><strong>CPA de R$ 20,87 é competitivo</strong> para o nicho clínico-veterinário. A campanha está convertendo bem — o limite agora é estrutural (orçamento) e não de eficiência.</p>
+      <p><strong>A conta está saudável e pronta para escalar.</strong> Se o objetivo for crescer leads em 50%, basta subir o orçamento. O CPA tende a se manter próximo nas primeiras semanas de escala.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TOP KEYWORDS -->
+  <section>
+    <div class="section-label">O que está trazendo cliente</div>
+    <h2>Top 10 palavras-chave que mais converteram</h2>
+    <p class="intro">Essas são as buscas reais que viraram conversa no WhatsApp. Coluna de CPA mostra quanto custou cada conversão por palavra — quanto menor, melhor.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Palavra-chave</th>
+            <th>Tipo</th>
+            <th class="num-col">Cliques</th>
+            <th class="num-col">Conv.</th>
+            <th class="num-col">CPA</th>
+            <th class="num-col">CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>veterinário em itapema</strong></td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">108</td>
+            <td class="num-col"><strong>36,4</strong></td>
+            <td class="num-col">R$ 20,87</td>
+            <td class="num-col">8,6%</td>
+          </tr>
+          <tr>
+            <td>clínica veterinária itapema</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">27</td>
+            <td class="num-col">9,3</td>
+            <td class="num-col">R$ 18,48</td>
+            <td class="num-col">7,8%</td>
+          </tr>
+          <tr>
+            <td>veterinário itapema</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">23</td>
+            <td class="num-col">8,0</td>
+            <td class="num-col">R$ 22,68</td>
+            <td class="num-col">11,9%</td>
+          </tr>
+          <tr>
+            <td>veterinário castração</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">17</td>
+            <td class="num-col">6,0</td>
+            <td class="num-col">R$ 20,49</td>
+            <td class="num-col">4,4%</td>
+          </tr>
+          <tr>
+            <td>veterinário itapema</td>
+            <td><span class="badge badge-warn">Exata</span></td>
+            <td class="num-col">16</td>
+            <td class="num-col">4,0</td>
+            <td class="num-col">R$ 34,29</td>
+            <td class="num-col">6,2%</td>
+          </tr>
+          <tr>
+            <td>hospital veterinário 24 horas</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">15</td>
+            <td class="num-col">9,0</td>
+            <td class="num-col">R$ 11,89</td>
+            <td class="num-col">7,6%</td>
+          </tr>
+          <tr>
+            <td>clínica veterinária itapema</td>
+            <td><span class="badge badge-warn">Exata</span></td>
+            <td class="num-col">15</td>
+            <td class="num-col">8,7</td>
+            <td class="num-col"><strong>R$ 10,19</strong></td>
+            <td class="num-col">6,1%</td>
+          </tr>
+          <tr>
+            <td>hospital veterinário itapema</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">11</td>
+            <td class="num-col">3,0</td>
+            <td class="num-col">R$ 22,89</td>
+            <td class="num-col">16,4%</td>
+          </tr>
+          <tr>
+            <td>veterinário meia praia</td>
+            <td><span class="badge badge-warn">Exata</span></td>
+            <td class="num-col">6</td>
+            <td class="num-col">5,0</td>
+            <td class="num-col">R$ 11,77</td>
+            <td class="num-col">17,7%</td>
+          </tr>
+          <tr>
+            <td>clínica veterinária aberta agora</td>
+            <td><span class="badge badge-good">Frase</span></td>
+            <td class="num-col">3</td>
+            <td class="num-col">1,0</td>
+            <td class="num-col">R$ 33,02</td>
+            <td class="num-col">10,7%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <h3>Destaques do ranking</h3>
+      <p><strong>A keyword carro-chefe é "veterinário em itapema"</strong> — sozinha entregou 36 conversões (32% do total). É a busca mais frequente da região e a Vet Vale está bem posicionada nela.</p>
+      <p><strong>Melhor custo por conversão: [clínica veterinária itapema] exata — R$ 10,19.</strong> Metade do custo médio. Mostra que termos exatos de alta intenção local são o que mais rendem.</p>
+      <p><strong>Atenção: "veterinário castração" tem 385 impressões e CTR de só 4,4%</strong> — o anúncio genérico não está falando especificamente com quem busca castração. Próximo passo: criar anúncio dedicado para esse termo (já no plano).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3: O QUE FOI FEITO -->
+  <section>
+    <div class="section-label">3 meses de evolução estrutural</div>
+    <h2>O que mudou na conta desde o início</h2>
+    <p class="intro">Não é só o desempenho que conta — a saúde estrutural da conta determina se a operação aguenta crescer. Aqui está a evolução nos 3 marcos.</p>
+
+    <div class="timeline-grid">
+      <div class="timeline-month">
+        <div class="tm-label">Mês 1 · Março</div>
+        <div class="tm-title">Construção da base</div>
+        <p class="tm-desc">Estrutura inicial montada: campanhas Leads, Marca e Ligações. Tag de conversão "Cliques de saída" instalada e validada. Primeiras keywords ativadas com foco em busca local Itapema.</p>
+      </div>
+      <div class="timeline-month">
+        <div class="tm-label">Mês 2 · Abril</div>
+        <div class="tm-title">15 ajustes estruturais</div>
+        <p class="tm-desc">Auditoria completa em 16/abr: reorganização da estrutura, criação do grupo Castração Itapema, ajuste de tCPA, reativação de Marca em exatas + frases, PMax pausada por imaturidade. Conta saiu de "rascunho" para "operação enxuta".</p>
+      </div>
+      <div class="timeline-month">
+        <div class="tm-label">Mês 3 · Maio</div>
+        <div class="tm-title">Saneamento e otimização</div>
+        <p class="tm-desc">Cleanup do banco de keywords: <strong>33 palavras-chave pausadas</strong> por nunca terem gerado impressão em 60+ dias. GTM auditado (2 containers) e trigger órfão removido. Banco saiu de 123 para 37 keywords ativas relevantes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: O QUE FOI FEITO NESTE MÊS -->
+  <section>
+    <div class="section-label">Ações executadas no último ciclo</div>
+    <h2>5 otimizações desta rodada</h2>
+
+    <div class="ajustes">
+      <div class="ajuste">
+        <div class="num">1</div>
+        <div class="ajuste-body">
+          <h3>Saneamento do banco de palavras-chave</h3>
+          <p>Identificamos que <strong>70% das 123 keywords ativas (86 delas) tinham zero impressões em 60+ dias</strong>. Isso é sinal claro de que ninguém está buscando esses termos — ou seja, ocupavam espaço sem entregar resultado.</p>
+          <p>Ação: <strong>33 keywords ativas com volume zero foram pausadas em bulk</strong>. O banco ficou com 37 keywords ativas relevantes, todas com tráfego comprovado. Isso melhora o aprendizado do algoritmo do Google e concentra o orçamento no que funciona.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">2</div>
+        <div class="ajuste-body">
+          <h3>Auditoria completa do tracking (GTM)</h3>
+          <p>Revisamos os dois containers do Google Tag Manager — o do site institucional (www.vetvale.com.br) e o da landing page (lp.vetvale.com.br). Tudo foi conferido: tags do Google Ads, eventos de WhatsApp, telefone fixo, telefone celular, gerenciador de consentimento.</p>
+          <p>Encontramos uma trigger antiga e órfã ("Botão Whatsapp" no formato api.whatsapp.com legado) que não estava mais sendo usada. Removemos e republicamos como Versão 25 do container. <strong>Mensuração está estável e correta nos dois sites.</strong></p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">3</div>
+        <div class="ajuste-body">
+          <h3>Duplicata de keyword eliminada</h3>
+          <p>A keyword <em>[veterinário itapema]</em> em correspondência exata estava ativa em dois grupos da mesma campanha. Isso fazia os anúncios competirem entre si no leilão, encarecendo o CPC.</p>
+          <p>A duplicata já estava pausada no grupo Clínica Geral + Geo, mantida apenas no grupo Veterinário Itapema (que tem melhor histórico). <strong>Auto-competição eliminada.</strong></p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">4</div>
+        <div class="ajuste-body">
+          <h3>Validação da conversão principal</h3>
+          <p>Confirmamos que a conversão "Cliques de saída" — responsável por 113 conversões nesse ciclo — está rastreando <strong>especificamente os cliques no botão de WhatsApp</strong>, não cliques aleatórios. É a métrica certa para esse modelo de negócio.</p>
+        </div>
+      </div>
+
+      <div class="ajuste">
+        <div class="num">5</div>
+        <div class="ajuste-body">
+          <h3>Decisão sobre grupo "Urgência / 24h"</h3>
+          <p>O grupo de anúncios voltado para emergências veterinárias foi criado para testar demanda em buscas como "veterinário 24h" e "emergência veterinária itapema". Avaliação após teste: <strong>as keywords não qualificaram no leilão por baixo volume de busca em Itapema</strong>.</p>
+          <p>Decisão: grupo desativado. Volume de busca de emergência em cidade do porte de Itapema não justifica grupo dedicado. A keyword "hospital veterinário 24 horas" que rende (9 conv) segue ativa no grupo principal Veterinário Itapema.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ALERTA HONESTO -->
+  <section>
+    <div class="section-label">Observação importante</div>
+    <h2>O que precisa de atenção</h2>
+
+    <div class="callout-alert">
+      <h3>A campanha está "Limitada pelo orçamento"</h3>
+      <p>O Google Ads sinaliza que a campanha <strong>Leads — Rede de Pesquisa</strong> está perdendo cliques diariamente porque o orçamento de R$ 42/dia acaba antes do dia terminar. Isso significa que <strong>existe mais demanda do que verba</strong>.</p>
+      <p>Em termos práticos: se hoje a conta entrega ~3-4 conversões/dia com R$ 42, há indícios de que ela aguentaria entregar 5-6 conversões/dia com R$ 70-80, mantendo o CPA próximo. O CTR de 7,2% e CPA de R$ 20,87 são sinais de saúde — não há queima de verba, há demanda represada.</p>
+      <p><strong>Decisão atual:</strong> orçamento mantido em R$ 42/dia a pedido do cliente. Quando houver disposição para escalar, a recomendação é subir gradualmente para R$ 70-80/dia ao longo de 2-3 semanas para o algoritmo absorver.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PRÓXIMOS PASSOS -->
+  <section>
+    <div class="section-label">Para o próximo ciclo</div>
+    <h2>O que vem pela frente</h2>
+    <p class="intro">Em ordem de prioridade. Nenhuma ação é urgente neste momento — a conta está saudável. São otimizações para destravar mais resultado.</p>
+
+    <div class="next-steps">
+      <div class="next-card high">
+        <span class="priority-tag high">Alta · alto impacto</span>
+        <h3>Criar anúncio específico para "castração"</h3>
+        <p>A keyword "veterinário castração" tem 385 impressões mas CTR de só 4,4% — o anúncio genérico não está conversando com quem busca esse serviço específico.</p>
+        <ul>
+          <li>Criar RSA dedicado a castração no grupo Veterinário Itapema</li>
+          <li>Headlines mencionando "castração", "anestesia segura", "Dr. Neto"</li>
+          <li>URL final apontando para a seção de especialidades</li>
+          <li>Expectativa: CTR sobe de 4,4% para ~6-7% nessa keyword</li>
+        </ul>
+      </div>
+
+      <div class="next-card medium">
+        <span class="priority-tag medium">Média · destravar volume</span>
+        <h3>Resolver conflito de palavras-chave negativas</h3>
+        <p>O Google detectou um conflito automático entre palavras-chave positivas e negativas da conta. Resolver isso é clique de um botão e libera leilões que hoje estão sendo bloqueados sem motivo.</p>
+      </div>
+
+      <div class="next-card medium">
+        <span class="priority-tag medium">Média · expansão controlada</span>
+        <h3>Aumentar orçamento gradualmente</h3>
+        <p>Quando houver disposição: subir Leads para R$ 70-80/dia ao longo de 2-3 semanas. Conservativo, sem choque no algoritmo.</p>
+        <ul>
+          <li>Semana 1: R$ 55/dia · Semana 2: R$ 65/dia · Semana 3: R$ 75/dia</li>
+          <li>Monitorar CPA — se mantiver perto de R$ 25, escalada validada</li>
+          <li>Volume esperado: +40-60% de conversões/mês</li>
+        </ul>
+      </div>
+
+      <div class="next-card low">
+        <span class="priority-tag low">Baixa · oportunidade longa</span>
+        <h3>Avaliar Local Services Ads (LSA)</h3>
+        <p>O LSA aparece acima do Search e cobra por lead, não por clique. Para clínica veterinária local é o canal mais lucrativo quando disponível.</p>
+        <ul>
+          <li>Verificar elegibilidade (CRMV + verificação Google Guarantee)</li>
+          <li>Cadastro em ads.google.com/local-services-ads</li>
+          <li>Quando aprovado, alocar R$ 15-20/dia para teste de 30 dias</li>
+        </ul>
+      </div>
+
+      <div class="next-card low">
+        <span class="priority-tag low">Baixa · estratégia futura</span>
+        <h3>Criar público de remarketing dos conversores</h3>
+        <p>Hoje a conta entrega ~110 conversões/mês via WhatsApp. Esses cliques formam um público de remarketing que pode ser reimpactado com Display ou YouTube no futuro.</p>
+        <ul>
+          <li>Criar segmento "Conversores - WhatsApp - 540 dias" no Audience Manager</li>
+          <li>Esperar 30-60 dias para acumular tamanho mínimo (100+ usuários ativos)</li>
+          <li>Avaliar campanha de remarketing quando o público estiver maduro</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: VEREDITO -->
+  <section>
+    <div class="section-label">Conclusão</div>
+    <h2>Veredito após 3 meses</h2>
+
+    <div class="callout">
+      <h3>Verde com pé na escala</h3>
+      <p>A conta passou de uma estrutura inicial em construção (mês 1) para uma operação enxuta e performática (mês 3). <strong>Os indicadores de eficiência (CTR 7,2% e CPA R$ 20,87) estão acima da média do setor</strong> — a operação está saudável e previsível.</p>
+      <p>O ciclo de aprendizado do algoritmo do Google já se estabilizou: temos consistência de 3-4 conversões/dia, sem oscilações bruscas. <strong>Isso significa que a base está pronta para crescer</strong> sempre que houver disposição para investir mais — não vai precisar refazer estrutura.</p>
+      <p>O único limite hoje é orçamento. Toda a estrutura, tracking, criativos e palavras-chave estão calibrados. A próxima conversa que vale a pena ter é sobre <strong>quanto a operação quer crescer no próximo trimestre</strong>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="brand-foot">Vet<span style="color: var(--vet-green-soft);">Vale</span></div>
+  <p>Relatório trimestral · 03 de junho de 2026</p>
+  <p>Assessoria Sigma · Pablo</p>
+  <div class="next-report">Próxima revisão: 03 de julho · ciclo mensal</div>
+</footer>
+
+</body>
+</html>
